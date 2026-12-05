@@ -1,0 +1,15 @@
+[project]
+name = "gpt-code"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.0",
+    "itsdangerous>=2.2.0",
+    "mcp[cli]>=2.3.0",
+    "msal>=1.39.0",
+    "openai>=3.60.0",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.54.0",
+]

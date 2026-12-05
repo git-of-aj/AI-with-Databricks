@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Azure MCP Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        h2 { color: #175cd3; }
+
+        button {
+            background: #175cd3;
+            color: white;
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            min-height: 100px;
+            font-family: monospace;
+        }
+
+        .result {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: 20px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Azure MCP Assistant</h2>
+    <p>Connect to your Azure MCP server using OBO authentication.</p>
+
+    <div id="loginSection">
+        <p>Please sign in with your Microsoft account.</p>
+        <button onclick="location.href='/login'">
+            Login with Microsoft
+        </button>
+    </div>
+
+    <div id="appSection" class="hidden">
+
+        <p id="status">Connected</p>
+
+        <button onclick="loadTools()">
+            Refresh MCP Tools
+        </button>
+
+        <button onclick="location.href='/logout'"
+                style="background:#666">
+            Logout
+        </button>
+
+        <hr>
+
+        <h3>Select MCP Tool</h3>
+
+        <select id="toolSelect">
+            <option value="">Loading tools...</option>
+        </select>
+
+        <h3>Tool Arguments (JSON)</h3>
+
+        <textarea id="arguments">{}</textarea>
+
+        <h3>Ask a Question</h3>
+
+        <input id="prompt"
+               placeholder="Enter your question..." />
+
+        <button id="executeButton" onclick="executeTool()">
+            Execute MCP + Ask GPT-5
+        </button>
+
+        <h3>Response</h3>
+
+        <div id="result" class="result">
+            Results will appear here.
+        </div>
+
+    </div>
+</div>
+
+<script>
+async function checkLogin() {
+    try {
+        const response = await fetch('/api/me');
+        const data = await response.json();
+
+        if (data.authenticated) {
+            document.getElementById('loginSection')
+                .classList.add('hidden');
+
+            document.getElementById('appSection')
+                .classList.remove('hidden');
+
+            await loadTools();
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+async function loadTools() {
+    const status = document.getElementById('status');
+    const select = document.getElementById('toolSelect');
+
+    status.textContent = 'Loading MCP tools...';
+
+    try {
+        const response = await fetch('/api/tools');
+
+        if (!response.ok) {
+            throw new Error(await response.text());
+        }
+
+        const tools = await response.json();
+
+        select.innerHTML = '';
+
+        tools.forEach(tool => {
+            const option = document.createElement('option');
+
+            option.value = tool.name;
+            option.textContent =
+                tool.name + ' - ' + (tool.description || '');
+
+            option.dataset.schema =
+                JSON.stringify(tool.inputSchema || {});
+
+            select.appendChild(option);
+        });
+
+        status.textContent =
+            `Connected. Found ${tools.length} MCP tools.`;
+
+        if (tools.length) {
+            updateArguments();
+        }
+
+    } catch (error) {
+        status.textContent = 'MCP Error: ' + error.message;
+    }
+}
+
+function updateArguments() {
+    const select = document.getElementById('toolSelect');
+    const option = select.selectedOptions[0];
+
+    if (!option) return;
+
+    const schema = JSON.parse(option.dataset.schema || '{}');
+    const args = {};
+
+    (schema.required || []).forEach(key => {
+        args[key] = '';
+    });
+
+    document.getElementById('arguments').value =
+        JSON.stringify(args, null, 2);
+}
+
+document.getElementById('toolSelect')
+    .addEventListener('change', updateArguments);
+
+async function executeTool() {
+    const button = document.getElementById('executeButton');
+    const result = document.getElementById('result');
+
+    button.disabled = true;
+    result.textContent = 'Executing MCP tool and calling GPT-5...';
+
+    try {
+        const toolName =
+            document.getElementById('toolSelect').value;
+
+        const argumentsJson =
+            JSON.parse(document.getElementById('arguments').value);
+
+        const prompt =
+            document.getElementById('prompt').value;
+
+        const response = await fetch('/api/execute', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                tool_name: toolName,
+                arguments: argumentsJson,
+                prompt: prompt
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(JSON.stringify(data));
+        }
+
+        result.textContent =
+            'GPT-5 Answer:\n\n' + data.answer +
+            '\n\nMCP Tool Result:\n\n' + data.tool_result;
+
+    } catch (error) {
+        result.textContent = 'Error: ' + error.message;
+    } finally {
+        button.disabled = false;
+    }
+}
+
+checkLogin();
+</script>
+
+</body>
+</html>
