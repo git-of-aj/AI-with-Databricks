@@ -1,0 +1,281 @@
+(venv) PS C:\Users\e11491\Downloads\router> python .\chatapp.py
+2026-11-29 21:54:19 | INFO     | HybridAzureRouter | Initializing Azure AI OpenAI-compatible client
+2026-11-29 21:54:19 | INFO     | HybridAzureRouter | Detected semantic-router version: 1.3.1
+2026-11-29 21:54:19 | INFO     | HybridAzureRouter | Initializing FastEmbed encoder
+2026-11-29 21:54:20 | INFO     | HybridAzureRouter | Calibrated IndexedRouter (v1.x): FitReport(method='platt', n=16, accuracy=0.75, ece=0.13227978302361829)
+
+=================================================================
+       AZURE HYBRID ROUTER - TERMINAL CHATBOT
+=================================================================
+
+Azure domain (gpt-4.1) vs General domain (Phi-4-mini-instruct)
+Commands: exit | clear | stats
+=================================================================
+
+You: who is modi
+2026-11-29 21:54:32 | WARNING  | HybridAzureRouter | [CONFIDENCE MONITOR] Low-confidence / below-threshold semantic match (conf=None) for query_hash=525e710b8d36
+2026-11-29 21:54:32 | INFO     | HybridAzureRouter | [ROUTER] domain=general | layer=fallback | model=Phi-4-mini-instruct | conf=N/A | cal=True | fallback=True | 0.0078s
+
+[Routing] model=Phi-4-mini-instruct | layer=fallback | domain=general
+2026-11-29 21:54:32 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: Phi-4-mini-instruct
+2026-11-29 21:54:37 | INFO     | HybridAzureRouter | [API SUCCESS] model=Phi-4-mini-instruct | duration=5.36s | prompt_tok=6 | comp_tok=128 | est_cost=$0.000078
+
+Assistant (Phi-4-mini-instruct):
+
+Modi, short for Narendra Modi, is an Indian politician and the current Prime Minister of India. He has been in office since May 26, 2014. Modi is a member of the Bharatiya Janata Party (BJP) and has served previously as the Chief Minister of the state of Gujarat from 2001 to 2014. He is known for his leadership in the BJP and for implementing various economic reforms, welfare schemes, and initiatives that have had a significant impact on India's development. Modi's tenure has been marked by notable achievements and controversies, and he remains a prominent figure in Indian and global politics.
+
+You: when was he born
+2026-11-29 21:54:46 | INFO     | HybridAzureRouter | [ROUTER] domain=general | layer=semantic | model=Phi-4-mini-instruct | conf=0.5902 | cal=True | fallback=False | 0.0062s
+
+[Routing] model=Phi-4-mini-instruct | layer=semantic | domain=general
+2026-11-29 21:54:46 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: Phi-4-mini-instruct
+2026-11-29 21:54:48 | INFO     | HybridAzureRouter | [API SUCCESS] model=Phi-4-mini-instruct | duration=1.56s | prompt_tok=141 | comp_tok=15 | est_cost=$0.000030
+
+Assistant (Phi-4-mini-instruct):
+
+Narendra Modi was born on September 17, 1950.
+
+You: check internet and tell me latest azure annocements
+2026-11-29 21:55:10 | INFO     | HybridAzureRouter | [ROUTER] domain=azure | layer=deterministic | model=gpt-4.1 | conf=1.0000 | cal=True | fallback=False | 0.0003s
+
+[Routing] model=gpt-4.1 | layer=deterministic | domain=azure
+2026-11-29 21:55:10 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: gpt-4.1
+2026-11-29 21:55:15 | INFO     | HybridAzureRouter | [API SUCCESS] model=gpt-4.1 | duration=4.92s | prompt_tok=212 | comp_tok=281 | est_cost=$0.002672
+
+Assistant (gpt-4.1):
+
+I don’t have real-time internet browsing capabilities. However, as of my latest update in June 2024, some notable recent Azure announcements include:
+
+1. **General Availability of Azure OpenAI Service**: Azure OpenAI Service has expanded to more regions and models, supporting advanced AI workloads with improved scalability and security features.
+
+2. **Azure AI Studio**: Microsoft introduced Azure AI Studio, a unified platform for building, training, and deploying AI solutions using both open-source and proprietary models.
+
+3. **Azure Confidential Computing Updates**: New VM series and expanded confidential computing capabilities, including support for more hardware-based trusted execution environments and confidential containers.
+
+4. **Azure Arc Enhancements**: Azure Arc now supports more Kubernetes distributions, improved management for hybrid and multi-cloud environments, and enhanced security and compliance features.
+
+5. **Azure Machine Learning Advancements**: Enhanced integration with open-source ML frameworks, support for model monitoring and responsible AI, and improved tools for deploying generative AI models.
+
+6. **Microsoft Fabric Integration**: Fabric, Microsoft’s unified data analytics platform, now offers deeper integration with Azure Synapse, Azure Data Factory, and Power BI for end-to-end data management and analytics.
+
+For the absolute latest announcements, visit the [Azure Updates page](https://azure.microsoft.com/en-us/updates/) or the [Microsoft Azure Blog](https://azure.microsoft.com/en-us/blog/).
+
+You: which of it related to AI
+2026-11-29 21:55:30 | INFO     | HybridAzureRouter | [ROUTER] domain=general | layer=semantic | model=Phi-4-mini-instruct | conf=0.8067 | cal=True | fallback=False | 0.0081s
+
+[Routing] model=Phi-4-mini-instruct | layer=semantic | domain=general
+2026-11-29 21:55:30 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: Phi-4-mini-instruct
+2026-11-29 21:55:36 | INFO     | HybridAzureRouter | [API SUCCESS] model=Phi-4-mini-instruct | duration=5.76s | prompt_tok=460 | comp_tok=180 | est_cost=$0.000177
+
+Assistant (Phi-4-mini-instruct):
+
+Among the announcements mentioned, several are directly related to AI advancements within Azure. Here are those specifically:
+
+1. **General Availability of Azure OpenAI Service**: This expansion includes access to more regions and models, facilitating advanced AI workloads with enhanced scalability and security features, making it a significant update for AI development and deployment.
+
+2. **Azure AI Studio**: This is a unified platform for building, training, and deploying AI solutions, incorporating both open-source and proprietary models, and it is explicitly aimed at enhancing AI capabilities.
+
+3. **Azure AI advancements in Machine Learning**: This includes improved integration with open-source ML frameworks, enhanced tools for deploying generative AI models, and support for responsible AI practices, directly impacting the development, training, and deployment of AI models.
+
+These updates illustrate Microsoft's focus on advancing AI technologies and providing robust tools and services to support AI development and deployment on Azure.
+
+You: how do I configure blob storage
+2026-11-29 21:58:19 | INFO     | HybridAzureRouter | [ROUTER] domain=azure | layer=semantic | model=gpt-4.1 | conf=0.8277 | cal=True | fallback=False | 0.0090s
+
+[Routing] model=gpt-4.1 | layer=semantic | domain=azure
+2026-11-29 21:58:19 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: gpt-4.1
+2026-11-29 21:58:24 | INFO     | HybridAzureRouter | [API SUCCESS] model=gpt-4.1 | duration=4.92s | prompt_tok=700 | comp_tok=548 | est_cost=$0.005784
+
+Assistant (gpt-4.1):
+
+To configure Azure Blob Storage, follow these step-by-step instructions:
+
+---
+
+## **1. Create a Storage Account**
+
+1. **Sign in to Azure Portal:**
+   Go to [portal.azure.com](https://portal.azure.com).
+
+2. **Create a Storage Account:**
+   - Click **Create a resource** > **Storage** > **Storage account**.
+   - Fill in the required details:
+     - **Subscription** and **Resource Group**
+     - **Storage Account Name**
+     - **Region**
+     - **Performance** (Standard or Premium)
+     - **Redundancy** (e.g., LRS, GRS)
+   - Click **Review + create**, then **Create**.
+
+---
+
+## **2. Access the Storage Account**
+
+- Once deployment is complete, go to **Resource Groups** > select your group > click your **Storage Account**.
+
+---
+
+## **3. Create a Blob Container**
+
+1. In the storage account sidebar, select **Containers** under **Data storage**.
+2. Click **+ Container**.
+3. Enter a **name** for the container.
+4. Set the **public access level** (Private, Blob, or Container).
+5. Click **Create**.
+
+---
+
+## **4. Upload or Manage Blobs**
+
+- Click the container you created.
+- Use the **Upload** button to add files (blobs).
+- You can organize files using **virtual folders**.
+
+---
+
+## **5. Configure Access Controls (Optional)**
+
+- **Shared Access Signatures (SAS):**
+  Generate SAS tokens for granular, time-limited access.
+- **Access Keys:**
+  Manage account-level access keys for client apps.
+- **Azure Active Directory (AAD):**
+  Assign roles using Azure RBAC for fine-grained access control.
+
+---
+
+## **6. Integrate with Applications**
+
+- Use Azure SDKs, REST APIs, or tools like **Azure Storage Explorer** to interact with your blob storage programmatically.
+
+**Example (using Azure CLI):**
+
+```sh
+# Create a storage account
+az storage account create --name mystorageaccount --resource-group myResourceGroup --location eastus --sku Standard_LRS
+
+# Create a container
+az storage container create --account-name mystorageaccount --name mycontainer
+```
+
+---
+
+## **References**
+
+- [Quickstart: Upload, download, and list blobs with Azure portal](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal)
+- [Azure Storage documentation](https://learn.microsoft.com/en-us/azure/storage/)
+
+---
+
+If you have a specific scenario or programming language in mind, let me know for tailored guidance!
+
+You: how do I secure that
+2026-11-29 21:58:32 | INFO     | HybridAzureRouter | [ROUTER] domain=azure | layer=semantic | model=gpt-4.1 | conf=0.7539 | cal=True | fallback=False | 0.0065s
+
+[Routing] model=gpt-4.1 | layer=semantic | domain=azure
+2026-11-29 21:58:32 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: gpt-4.1
+2026-11-29 21:58:40 | INFO     | HybridAzureRouter | [API SUCCESS] model=gpt-4.1 | duration=8.43s | prompt_tok=1261 | comp_tok=579 | est_cost=$0.007154
+
+Assistant (gpt-4.1):
+
+To secure your Azure Blob Storage, follow these best practices:
+
+---
+
+## 1. **Restrict Public Access**
+
+- **Set container access level to Private** (default):
+  Ensure blobs are not publicly accessible unless necessary.
+- Disable public access at the storage account level (recommended for new/existing accounts):
+  - In the Azure Portal, go to your Storage Account > **Settings** > **Configuration** > **Allow blob public access** > **Disable**.
+
+---
+
+## 2. **Use Azure Role-Based Access Control (RBAC)**
+
+- Assign permissions using **Azure AD roles** rather than access keys.
+- Grant only the minimum necessary permissions (e.g., Storage Blob Data Reader, Contributor) to users, groups, or applications.
+
+---
+
+## 3. **Use Shared Access Signatures (SAS) Carefully**
+
+- Prefer **user delegation SAS** (secured with Azure AD credentials) over account-level SAS.
+- Restrict permissions, IP addresses, protocols, and set short expiry times for SAS tokens.
+- Monitor and revoke SAS tokens when no longer needed.
+
+---
+
+## 4. **Secure Access Keys**
+
+- **Regenerate keys** regularly.
+- Store keys in secure locations (e.g., Azure Key Vault).
+- Avoid embedding keys in code; use managed identities or Azure AD authentication for services and apps.
+
+---
+
+## 5. **Enable Encryption**
+
+- **Data at rest**: Azure Storage automatically encrypts your data.
+- **Customer-managed keys**: For added control, use your own keys stored in Azure Key Vault.
+- **Data in transit**: Always use HTTPS to access Blob Storage.
+
+---
+
+## 6. **Enable Advanced Threat Protection**
+
+- Turn on **Microsoft Defender for Storage** for threat detection and alerts about suspicious activities.
+
+---
+
+## 7. **Configure Firewalls and Virtual Networks**
+
+- Restrict access to trusted networks:
+  - In the Storage Account > **Networking**, allow access only from selected networks or specific IP addresses/ranges.
+  - Integrate with Azure Virtual Networks for tighter security.
+
+---
+
+## 8. **Monitor and Audit Access**
+
+- Enable **Azure Monitor** and **Storage Analytics logging** to track access and audit activity.
+- Review logs and set up alerts for unusual access patterns.
+
+---
+
+## 9. **Apply Data Protection Policies**
+
+- Use **immutable blob storage** for legal hold or retention policies.
+- Configure **soft delete** for blobs to recover from accidental deletions.
+
+---
+
+### **References**
+
+- [Secure access to Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations)
+- [Azure Storage security guide](https://learn.microsoft.com/en-us/azure/storage/common/storage-security-guide)
+
+---
+
+If you have a specific security scenario or need example configurations (e.g., for firewalls, RBAC, or SAS), let me know!
+
+You: is its security similar to house security
+2026-11-29 21:59:10 | INFO     | HybridAzureRouter | [ROUTER] domain=general | layer=semantic | model=Phi-4-mini-instruct | conf=0.6766 | cal=True | fallback=False | 0.0066s
+
+[Routing] model=Phi-4-mini-instruct | layer=semantic | domain=general
+2026-11-29 21:59:10 | INFO     | HybridAzureRouter | [API CALL] Sending request to model: Phi-4-mini-instruct
+2026-11-29 21:59:25 | INFO     | HybridAzureRouter | [API SUCCESS] model=Phi-4-mini-instruct | duration=14.93s | prompt_tok=1796 | comp_tok=601 | est_cost=$0.000630
+
+Assistant (Phi-4-mini-instruct):
+
+Yes, securing Azure Blob Storage can be likened to securing a house, as both involve implementing various measures to protect against unauthorized access and potential threats. Here are some analogies to help illustrate the similarities:
+
+---
+
+## 1. **Firewall and Surrounding Security: Virtual Network Restrictions**
+
+- Just as a house has a fence and gates, Azure Blob Storage uses Virtual Networks (VNs) and Network Security Groups (NSGs) to control access. You can restrict access to your storage containers to specific VNs or IP ranges, similar to how you would allow entry to your house only to trusted individuals or areas.
+
+## 2. **Role-Based Access Control (RBAC): House Permits**
+
+- Granting access to your house requires a key or a house permit. In Azure, RBAC functions similarly by assigning permissions based on the roles (e.g., Storage Blob Data Reader, Contributor) just as you would assign house keys to trusted individuals, allowing them only the necessary areas (resources).
