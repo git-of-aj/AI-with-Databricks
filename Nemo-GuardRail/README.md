@@ -4,7 +4,14 @@
 
 ## Nemo Guardrails:
 > FLOW: App ==> NeMO ==> LLM and returns either an approved response or a configured safe alternative.
-
+- The Logs shows token use comparison of same model same instruction same quetion, with vs without NeMO:
+```txt
+Hi 
+What is Ec2 instance
+Tell me a joke
+What is ACI in azure
+check internet and tell me usd to inr exchange prices
+```
 **TYPES OF RAILS in NEMO**:
 
 1. Input rails inspect the user message before the application LLM is called. These rails can allow, alter, or reject the message.
